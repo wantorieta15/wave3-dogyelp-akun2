@@ -16,6 +16,8 @@ network, no input files.
 
 import os
 
+MAX_CHARS = 200
+
 ENTRY = (
     "\u2605\u2605\u2606\u2606\u2606 The vet smelled of fear and biscuits. "
     "Two stars: one for the biscuit, one because the thermometer went "
@@ -25,8 +27,10 @@ ENTRY = (
 
 def entry_text():
     text = ENTRY.strip()
-    if not 1 <= len(text) <= 200:
-        raise ValueError("entry must be 1-200 characters, got %d" % len(text))
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise ValueError(
+            "entry must be 1-%d characters, got %d" % (MAX_CHARS, len(text))
+        )
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line")
     return text
